@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GC1J2L79G"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-7GC1J2L79G');
+    </script>
+    <meta charset="UTF-8">
+    <title>Mind Reader Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="Logo.png">
+
+</head>
+
+<body class="dark">
+
+    <!-- Toggle Button -->
+    <div class="toggle-container" onclick="toggleTheme()">
+        <span id="icon">🌙</span>
+    </div>
+
+    <!-- Landing Page -->
+    <div class="container" id="landing">
+        <h1> Mind Spot🧠</h1>
+        <p class="tagline">Keep it in mind… I’ll reveal it.</p>
+        <button class="start-btn" onclick="startGame()">Start Game</button>
+    </div>
+
+    <!-- Question Page -->
+    <div class="container" id="questionPage" style="display:none;">
+        <h1> Think of a Name</h1>
+        <p>How many letters are in the name?</p>
+        <input type="number" id="lengthInput" placeholder="e.g 5">
+        <br>
+        <button class="next-btn" onclick="submitLength()">Next</button>
+    </div>
+
+    <!-- Alphabet Grid Page -->
+    <div class="container" id="gridPage" style="display:none;">
+        <h1>🔤 Find the Row</h1>
+        <p>For each letter in your name, enter the row number</p>
+
+        <div class="grid">
+            <div class="row">
+                <span class="num">1.</span>
+                <span class="letters">A B C D E F</span>
+            </div>
+
+            <div class="row">
+                <span class="num">2.</span>
+                <span class="letters">G H I J K L</span>
+            </div>
+
+            <div class="row">
+                <span class="num">3.</span>
+                <span class="letters">M N O P Q R</span>
+            </div>
+
+            <div class="row">
+                <span class="num">4.</span>
+                <span class="letters">S T U V W X</span>
+            </div>
+
+            <div class="row">
+                <span class="num">5.</span>
+                <span class="letters">Y Z</span>
+            </div>
+        </div>
+
+        <input type="text" id="rowInput" placeholder="e.g 232142" oninput="highlightRows(this.value, 'gridPage')">
+        <br>
+        <button class="next-btn" onclick="processGridInput()">Next</button>
+    </div>
+
+    <!-- Transpose Page -->
+    <div class="container" id="transposePage" style="display:none;">
+        <h1>🔄 Rearranged Grid</h1>
+        <p class="color">Find Again</p>
+
+        <div class="grid" id="transposeGrid"></div>
+
+        <p>For each column, enter the row number where your letter is</p>
+
+        <input type="text" id="secondInput" placeholder="e.g 635512" oninput="highlightRows(this.value, 'transposePage')">
+        <br>
+        <button class="next-btn" onclick="decodeName()">Reveal Name</button>
+
+        <!-- Thinking -->
+        <h2 id="thinking" style="display:none;">🧠 Reading your mind...</h2>
+
+        <!-- Result -->
+        <h2 id="result" style="margin-top:20px;"></h2>
+        <button class="next-btn" id="playAgainBtn" onclick="restartGame()" style="display:none;">Play Again</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
